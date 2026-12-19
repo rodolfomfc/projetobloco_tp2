@@ -1,0 +1,63 @@
+<mxfile host="app.diagrams.net" modified="2026-12-18T18:57:00.000Z" agent="Mozilla/5.0" version="24.7.0" type="device">
+  <diagram id="cd-uc05-uc06" name="Comunicacao UC05 e UC06">
+    <mxGraphModel dx="1280" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="640" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Diagrama de comunicacao: Analisar solicitacao e registrar retirada (UC05 e UC06)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="30" y="14" width="840" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="ident" value="Aluno: Rodolfo Cerello | Disciplina: PB (TP2)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="30" y="38" width="420" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="o_resp" value="&lt;u&gt;&lt;b&gt;resp: Responsavel&lt;br&gt;Laboratorio&lt;/b&gt;&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#1E293B;strokeWidth=1.5;fontSize=11;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="30" y="295" width="180" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="o_main" value="&lt;u&gt;&lt;b&gt;:Main&lt;/b&gt;&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="310" y="295" width="140" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="o_sis" value="&lt;u&gt;&lt;b&gt;:SistemaCampusLab&lt;/b&gt;&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="600" y="295" width="180" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="o_emp" value="&lt;u&gt;&lt;b&gt;emp: Emprestimo&lt;/b&gt;&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="960" y="295" width="170" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="o_eq" value="&lt;u&gt;&lt;b&gt;equip: Equipamento&lt;/b&gt;&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1E293B;strokeWidth=1.5;fontSize=12;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="960" y="115" width="170" height="54" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="l1" value="" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.6;" edge="1" source="o_resp" target="o_main" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l2" value="" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.6;" edge="1" source="o_main" target="o_sis" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l3" value="" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.6;" edge="1" source="o_sis" target="o_emp" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l4" value="" style="endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.6;" edge="1" source="o_emp" target="o_eq" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="l_self" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;html=1;strokeColor=#334155;strokeWidth=1.5;exitX=1;exitY=0.25;entryX=1;entryY=0.75;" edge="1" source="o_emp" target="o_emp" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1165" y="308"/>
+              <mxPoint x="1165" y="335"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="t1" value="1: consultarPendentes()&lt;br&gt;2: escolherProtocoloEDecisao(protocolo, decisao)&lt;br&gt;2.4: [AUTORIZAR] exibirConfirmacao(dataPrevista)&lt;br&gt;2.4a: [REJEITAR] exibirMensagemRejeicao()" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fontSize=11;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="30" y="385" width="320" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="t2" value="1.1: listarPendentes(resp) / 1.2: lista de pendentes&lt;br&gt;2.1: [AUTORIZAR] autorizarRetirada(resp, protocolo, dataRetirada)&lt;br&gt;2.3: retorna emp (prazo de 7 dias)&lt;br&gt;2.1a: [REJEITAR] rejeitarSolicitacao(resp, protocolo) / 2.3a: ok" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fontSize=10.5;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="365" y="385" width="375" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="t3" value="2.2: [AUTORIZAR] autorizarRetirada(resp, dataRetirada)&lt;br&gt;2.2a: [REJEITAR] rejeitar(resp) [status = REJEITADO]" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fontSize=10.5;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="752" y="385" width="290" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="t4" value="2.2.2: [AUTORIZAR] marcarEmprestado()&lt;br&gt;2.2a.1: [REJEITAR] devolver() [status = DISPONIVEL]" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fontSize=11;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="625" y="125" width="305" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_self" value="2.2.1: [AUTORIZAR]&lt;br&gt;dataPrevista = dataRetirada.plusDays(7)&lt;br&gt;status = ATIVO [RN03]" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=6;fontSize=10;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="385" width="175" height="58" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
